@@ -1,11 +1,11 @@
 # 雾城
 
-纸艺探索游戏的 Unity 原型。你扮演帕特里克，从蒸汽货柜旁出发，在动物城邦的市集、两座桥和旧骨礼拜堂之间自由穿行。
+纸艺探索游戏的 Unity 原型。你扮演帕特里克，从蒸汽货柜旁出发，沿桥、栈道和市集探索雾里的动物城邦。
 
 ## 在 Mac 上启动
 
-1. 在 Unity Hub 安装 **Unity 6.3 LTS（6000.3.0f1）**。在 Hub 的「项目」中添加包含 `Assets`、`Packages` 和 `ProjectSettings` 的工程目录。
-2. 打开 Unity 工程，在 Project 面板双击 `Assets/FogCity/Scenes/FogCity.unity` 并按 **Play**。
+1. 用 **Unity 6.3 LTS（6000.3.29f1）**。在 Hub 的「项目」中添加包含 `Assets`、`Packages` 和 `ProjectSettings` 的工程目录。
+2. 打开工程，在左下角 Project 面板双击 `Assets/FogCity/Scenes/FogCity.unity`。左上角 Hierarchy 显示 `FogCity` 后点 **Play**。
 3. 如需独立试玩包，先在 Hub 确认可用的 macOS Build Support 模块。在编辑器选择 **Fog City → Build macOS**，成功后从 `Builds/FogCity-macOS/FogCity.app` 启动。菜单也提供 **Build Windows x64**，需要对应的 Unity 构建支持。
 
 ## 在 Unity 里一起制作
@@ -28,6 +28,8 @@
 | 暂停、返回 | Esc |
 | 帕特里克的眼睛看向指针 | 移动鼠标 |
 
-可以从哨站朝路牌走，沿西侧的钟桥到礼拜堂找苔痕，再沿东侧的木桥回集市。当前原型使用一个本地测试存档。暂停可手动存档，标题菜单可继续。新开旅程前有覆盖确认。
+从哨站朝路牌走，可以沿西侧的钟桥去旧骨礼拜堂，也能沿东侧木桥绕行。到礼拜堂门前按 E 翻开世界书进入内部，室内门口再按 E 返回街区。
+
+暂停可手动存档。「进入游戏」可继续本地存档，新开旅程前有覆盖确认。「减少动态效果」会让世界书使用静态书页淡入，并停止雾和近身纸片的动态。高画质使用柔和阴影、分层雾和抗锯齿。
 
 项目方向见 [当前确认事项](docs/00_CURRENT_DECISIONS.md)。验证情况和剩余工作见 [开发进度](docs/PROGRESS.md)。

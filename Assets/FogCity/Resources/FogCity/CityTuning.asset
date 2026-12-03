@@ -24,6 +24,6 @@ MonoBehaviour:
   interactionDistance: 2.6
   autoSaveSeconds: 8
   fogEnabled: 1
-  fogColor: {r: 0.5, g: 0.57, b: 0.59, a: 1}
-  fogStart: 16
-  fogEnd: 59
+  fogColor: {r: 0.41, g: 0.48, b: 0.6, a: 1}
+  fogStart: 12.5
+  fogEnd: 44

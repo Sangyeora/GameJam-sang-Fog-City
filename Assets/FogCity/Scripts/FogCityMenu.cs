@@ -11,6 +11,7 @@ namespace FogCity
         private static readonly Color Panel = new(.13f, .18f, .18f, .98f);
 
         private FogCityGame game;
+        private FogCityBook book;
         private Texture2D logo;
         private Font font;
         private GUIStyle title;
@@ -26,6 +27,7 @@ namespace FogCity
         internal void Bind(FogCityGame owner)
         {
             game = owner;
+            book = new FogCityBook();
             logo = Resources.Load<Texture2D>("FogCity/Logo");
             font = Resources.Load<Font>("FogCity/CitySans");
             if (font == null)
@@ -54,8 +56,19 @@ namespace FogCity
 
             switch (game.CurrentView)
             {
+                case View.Logo:
+                    DrawLogo();
+                    break;
                 case View.Title:
                     DrawTitle();
+                    break;
+                case View.SelectRun:
+                    DrawSelectRun();
+                    break;
+                case View.PageTurn:
+                    if (!game.InGame)
+                        Fill(ScreenArea, Color.black);
+                    book.Draw(ScreenArea, game.TurnProgress, game.ReduceMotion, game.TurnTargetsChapel);
                     break;
                 case View.Walking:
                     DrawHud();
@@ -76,32 +89,51 @@ namespace FogCity
             GUI.matrix = previous;
         }
 
+        private Rect ScreenArea => new(left, top, right - left, bottom - top);
+
+        private void DrawLogo()
+        {
+            Fill(ScreenArea, Color.black);
+            float up = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.12f, .82f, game.LogoElapsed));
+            float down = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(1.44f, 2.17f, game.LogoElapsed));
+            Color previous = GUI.color;
+            GUI.color = new Color(255f / 244f, 255f / 236f, 255f / 216f, up * down);
+            if (logo != null)
+                GUI.DrawTexture(new Rect(410f, 218f, 460f, 284f), logo, ScaleMode.ScaleToFit, true);
+            else
+                Label(new Rect(603f, 320f, 100f, 70f), "雾城", title, Color.white);
+            GUI.color = previous;
+        }
+
         private void DrawTitle()
         {
-            Shade(.33f);
-            Rect sheet = new(left, top, 500f - left, bottom - top);
-            Fill(new Rect(sheet.x + 8f, sheet.y, sheet.width, sheet.height), new Color(.04f, .06f, .06f, .48f));
-            Fill(sheet, Panel);
-            Fill(new Rect(495f, top, 5f, bottom - top), Copper);
-            if (logo != null)
-                GUI.DrawTexture(new Rect(57f, 160f, 363f, 160f), logo, ScaleMode.ScaleToFit, true);
-            else
-                Label(new Rect(57f, 201f, 363f, 62f), "雾城", title, Paper);
-
-            float y = 357f;
-            if (game.CanContinue)
+            Fill(ScreenArea, Color.black);
+            if (Action(Row(240f), "进入游戏", true))
+                game.EnterGame();
+            if (Action(Row(302f), "退出", false))
             {
-                if (Action(Row(y), "继续探索", true))
-                    game.ContinueRun();
-                y += 62f;
-            }
-            if (Action(Row(y), "开始新旅程", !game.CanContinue))
-                game.BeginNewRun();
-            if (Action(Row(y + 62f), "设置", false))
-                game.Settings();
-            if (Action(Row(y + 124f), "退出", false))
+#if UNITY_EDITOR
+                UnityEditor.EditorApplication.isPlaying = false;
+#else
                 Application.Quit();
-            Label(new Rect(62f, bottom - 62f, 380f, 32f), "v0.0.1", caption, Muted);
+#endif
+            }
+            Rect locked = Row(364f);
+            Fill(locked, new Color(.09f, .10f, .11f));
+            Label(locked, "剧情回顾", button, new Color(.42f, .44f, .45f));
+            if (Action(Row(426f), "设置", false))
+                game.Settings();
+        }
+
+        private void DrawSelectRun()
+        {
+            Fill(ScreenArea, Color.black);
+            if (Action(Row(270f), "继续探索", true))
+                game.ContinueRun();
+            if (Action(Row(332f), "开始新旅程", false))
+                game.BeginNewRun();
+            if (Action(Row(394f), "返回", false))
+                game.Back();
         }
 
         private void DrawHud()
@@ -169,7 +201,10 @@ namespace FogCity
 
         private void DrawSettings()
         {
-            Shade(.46f);
+            if (game.InGame)
+                Shade(.46f);
+            else
+                Fill(ScreenArea, Color.black);
             Box(new Rect(341f, 117f, 598f, 486f));
             Label(new Rect(381f, 151f, 520f, 51f), "设置", title, Paper);
             Label(new Rect(381f, 234f, 146f, 42f), "总音量", paragraph, Paper);
@@ -188,15 +223,19 @@ namespace FogCity
             if (Action(new Rect(545f, 348f, 335f, 45f), game.ReduceMotion ? "已开启" : "已关闭", game.ReduceMotion))
                 game.SetReducedMotion();
 
-            Fill(new Rect(381f, 428f, 499f, 1f), Copper);
-            Label(new Rect(381f, 446f, 499f, 54f), "WASD 移动 · 空格 跳跃 · E 交互\nEsc 暂停 · 帕特里克的眼睛跟随鼠标", caption, Muted);
+            string detail = game.ReduceMotion
+                ? "定格纸片与雾，世界书用柔和淡入。"
+                : game.Quality == 1 ? "柔和阴影、细雾与抗锯齿。" : "轻雾与简化细节。";
+            Label(new Rect(381f, 404f, 499f, 31f), detail, caption, Muted);
+            Fill(new Rect(381f, 447f, 499f, 1f), Copper);
+            Label(new Rect(381f, 458f, 499f, 54f), "WASD 移动 · 空格 跳跃 · E 交互\nEsc 暂停 · 帕特里克的眼睛跟随鼠标", caption, Muted);
             if (Action(new Rect(381f, 524f, 208f, 44f), "返回　Esc", true))
                 game.Back();
         }
 
         private void DrawConfirmNewRun()
         {
-            Shade(.46f);
+            Fill(ScreenArea, Color.black);
             Box(new Rect(368f, 226f, 544f, 268f));
             Label(new Rect(406f, 260f, 468f, 52f), "开始新旅程", title, Paper);
             Label(new Rect(406f, 322f, 468f, 60f), "这会覆盖当前的测试存档。", paragraph, Paper);
@@ -206,7 +245,7 @@ namespace FogCity
                 game.ConfirmNewRun();
         }
 
-        private static Rect Row(float y) => new(61f, y, 358f, 50f);
+        private static Rect Row(float y) => new(472f, y, 336f, 48f);
 
         private void Shade(float alpha) =>
             Fill(new Rect(left, top, right - left, bottom - top), new Color(.06f, .08f, .09f, alpha));

@@ -45,12 +45,12 @@ namespace FogCity
         public bool fogEnabled = true;
 
         [InspectorName("雾色")]
-        public Color fogColor = new(.50f, .57f, .59f);
+        public Color fogColor = new(.41f, .48f, .60f);
 
         [Range(1f, 70f), InspectorName("雾开始距离")]
-        public float fogStart = 16f;
+        public float fogStart = 12.5f;
 
         [Range(2f, 150f), InspectorName("最浓雾距离"), Tooltip("会自动保持在雾开始距离之外。")]
-        public float fogEnd = 59f;
+        public float fogEnd = 44f;
     }
 }
