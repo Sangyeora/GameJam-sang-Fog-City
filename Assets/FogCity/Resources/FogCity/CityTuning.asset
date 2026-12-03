@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90120ae1c14dafa69744c9bb65bb1557, type: 3}
+  m_Name: CityTuning
+  m_EditorClassIdentifier:
+  walkSpeed: 4.7
+  jumpHeight: 0.8533333
+  gravity: 24
+  turnSpeed: 680
+  gazeResponse: 13
+  cameraPitch: 46.1017
+  cameraDistance: 14.71054
+  cameraFov: 31
+  cameraResponse: 9
+  interactionDistance: 2.6
+  autoSaveSeconds: 8
+  fogEnabled: 1
+  fogColor: {r: 0.5, g: 0.57, b: 0.59, a: 1}
+  fogStart: 16
+  fogEnd: 59

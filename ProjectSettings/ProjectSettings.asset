@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!129 &1
+PlayerSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 28
+  productGUID: 4cfd65c700c641bdbd2e648eebfaa7f8
+  companyName: Fog City
+  productName: Fog City
+  defaultScreenWidth: 1440
+  defaultScreenHeight: 900
+  m_ActiveColorSpace: 0
+  use32BitDisplayBuffer: 1
+  macRetinaSupport: 1
+  runInBackground: 0
+  usePlayerLog: 1
+  useFlipModelSwapchain: 1
+  resizableWindow: 1
+  useMacAppStoreValidation: 0
+  visibleInBackground: 1
+  allowFullscreenSwitch: 1
+  fullscreenMode: 3
+  bundleVersion: 0.0.1
+  applicationIdentifier:
+    Standalone: com.fogcity.game
+  scriptingBackend:
+    Standalone: 0
+  managedStrippingLevel:
+    Standalone: 1
+  activeInputHandler: 0
